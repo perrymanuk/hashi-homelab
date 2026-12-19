@@ -48,7 +48,6 @@ jobs:
             - 'nomad_jobs/media-stack/sonarr/*.job'
             - 'nomad_jobs/core-infra/smtp/*.job'
             - 'nomad_jobs/ai-ml/ollama/*.job'
-            - 'nomad_jobs/ai-ml/open-webui/*.job'
             - 'nomad_jobs/misc/gcp-dns-updater/*.job'
             - 'nomad_jobs/core-infra/tailscale-este/*.job'
             - 'nomad_jobs/core-infra/traefik/*.job'

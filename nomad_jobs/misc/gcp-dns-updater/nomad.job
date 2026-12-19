@@ -192,9 +192,10 @@ sourceRange = ["{ip_address}/32", "192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12
 
 def update_dns_record(client: dns.Client, project_id: str, zone_name: str, record_name: str, ip_address: str):
     """Updates DNS record."""
+    # Set before the try so the except handlers can always reference them
+    gcp_zone_name = zone_name
+    fqdn = record_name if record_name.endswith('.') else f"{record_name}."
     try:
-        # Use zone_name directly as it should already be the correct GCP zone name
-        gcp_zone_name = zone_name
         logging.info(f"Targeting GCP DNS Zone: {gcp_zone_name}")
 
         zone = client.zone(gcp_zone_name, project_id)
