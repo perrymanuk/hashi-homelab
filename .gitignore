@@ -14,3 +14,6 @@ hosts
 .ra-aid
 CLAUDE.md
 scripts/*
+
+# private, never committed (public repo)
+docs/private/
