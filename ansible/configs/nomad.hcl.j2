@@ -44,8 +44,11 @@ client {
     {%- endif %}
   }
 
+  # Pinned to the node's own IP (/32) so floating keepalived VIPs (e.g. the
+  # coredns 192.168.50.2/.3 addresses) never enter the allocatable port pool.
   host_network "lan" {
-    cidr = "192.168.50.0/24"
+    cidr = {% if "wan-clients" in group_names %}"192.168.50.0/24"{% else %}"{{ inventory_hostname }}/32"{% endif %}
+
     reserved_ports = "22"
   }
 

@@ -15,7 +15,10 @@
           network:
             version: 2
             ethernets:
-              ens3:
+              # Use the host's real uplink NIC. The VMs have ens3 but klo01 (NUC)
+              # has enp3s0; a hardcoded name leaves the NIC unconfigured and
+              # admin-down after the next reboot.
+              {{ ansible_default_ipv4.interface }}:
                 addresses:
                   - {{ inventory_hostname }}/24
                 routes:
